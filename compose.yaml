@@ -1,0 +1,23 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim-faststart
+    container_name: tracert-oracle
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-LocalLab_Only_2026}
+      APP_USER: ${APP_USER:-ECOMMERCE}
+      APP_USER_PASSWORD: ${APP_PASSWORD:-Ecommerce_Only_2026}
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    shm_size: 1gb
+    restart: unless-stopped
+
+volumes:
+  oracle-data:
