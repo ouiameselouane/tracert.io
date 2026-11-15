@@ -27,6 +27,7 @@ environ 8 Go d'espace disque libre.
 
 ```bash
 cp .env.example .env
+# Renseigner ORACLE_PASSWORD et APP_PASSWORD avec deux mots de passe locaux forts.
 docker compose up -d oracle
 make venv
 make wait
@@ -39,8 +40,9 @@ make plans PHASE=optimized
 make compare
 ```
 
-Les identifiants de demonstration de `.env.example` sont uniquement locaux. Ne
-jamais les reutiliser dans un environnement partage.
+Les mots de passe de `.env.example` sont volontairement vides. Choisir deux mots
+de passe locaux forts dans `.env`, qui est ignore par Git, et ne jamais les
+reutiliser dans un environnement partage.
 
 `make bootstrap` accorde a l'utilisateur applicatif uniquement la lecture de
 `V_$SESSION`, `V_$SQL`, `V_$SQL_PLAN` et `V_$SQL_PLAN_STATISTICS_ALL`, necessaire

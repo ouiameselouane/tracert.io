@@ -3,9 +3,9 @@ services:
     image: gvenzl/oracle-free:23-slim-faststart
     container_name: tracert-oracle
     environment:
-      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-LocalLab_Only_2026}
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?Set ORACLE_PASSWORD in .env}
       APP_USER: ${APP_USER:-ECOMMERCE}
-      APP_USER_PASSWORD: ${APP_PASSWORD:-Ecommerce_Only_2026}
+      APP_USER_PASSWORD: ${APP_PASSWORD:?Set APP_PASSWORD in .env}
     ports:
       - "1521:1521"
     volumes:
